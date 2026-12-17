@@ -84,10 +84,11 @@ jobs:
         run: |
           tag="${{ steps.tag.outputs.tag }}"
           zip_path="${{ steps.artifact.outputs.zip_path }}"
+          cp "${zip_path}" dist/flizpay.zip
           if gh release view "${tag}" >/dev/null 2>&1; then
-            gh release upload "${tag}" "${zip_path}" --clobber
+            gh release upload "${tag}" "${zip_path}" dist/flizpay.zip --clobber
           else
-            gh release create "${tag}" "${zip_path}" \
+            gh release create "${tag}" "${zip_path}" dist/flizpay.zip \
               --title "FLIZpay JTL plugin ${{ steps.tag.outputs.version }}" \
               --notes "Installable FLIZpay JTL-Shop plugin built from tag ${tag}. Attach this asset in JTL Admin > Plugins > Upload."
           fi
